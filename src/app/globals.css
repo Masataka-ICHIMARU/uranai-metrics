@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0a0a0f;
+  --color-surface: #14141f;
+  --color-surface-el: #1e1e2e;
+  --color-border: #2a2a3a;
+  --color-text-primary: #e8e6f0;
+  --color-text-secondary: #8888a0;
+  --color-gold: #c9a84c;
+  --color-gold-dim: #a08530;
+  --color-celestial: #7eb8da;
+  --color-infernal: #d4555a;
+  --color-usage: #6c63ff;
+  --color-usage-dim: #4a42cc;
+  --font-heading: "Cinzel", "Noto Serif JP", serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    min-height: 100dvh;
+  }
+
+  /* starfield background */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255, 255, 255, 0.15), transparent),
+      radial-gradient(1px 1px at 30% 60%, rgba(255, 255, 255, 0.1), transparent),
+      radial-gradient(1px 1px at 50% 10%, rgba(255, 255, 255, 0.12), transparent),
+      radial-gradient(1px 1px at 70% 80%, rgba(255, 255, 255, 0.08), transparent),
+      radial-gradient(1px 1px at 90% 40%, rgba(255, 255, 255, 0.15), transparent),
+      radial-gradient(1px 1px at 15% 85%, rgba(255, 255, 255, 0.1), transparent),
+      radial-gradient(1px 1px at 60% 45%, rgba(255, 255, 255, 0.07), transparent),
+      radial-gradient(1px 1px at 85% 15%, rgba(255, 255, 255, 0.12), transparent);
+    pointer-events: none;
+  }
+}
+
+/* custom slider track */
+input[type="range"] {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  height: 8px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-border);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  margin-top: -7px;
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.4);
+}
+
+/* tabular numbers for metrics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
